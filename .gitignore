@@ -1,5 +1,8 @@
 .gradle
 build/
+
+### Fixture sandbox (generated git repo used for manual pathfinder testing) ###
+fixtures/sample-project-sandbox/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
