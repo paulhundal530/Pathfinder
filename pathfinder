@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BIN="$DIR/build/install/pathfinder/bin/pathfinder"
+if [[ ! -x "$BIN" ]]; then
+  "$DIR/gradlew" -p "$DIR" installDist -q
+fi
+exec "$BIN" "$@"

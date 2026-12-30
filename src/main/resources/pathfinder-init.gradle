@@ -1,0 +1,18 @@
+// Injected via the Gradle Tooling API (--init-script) by Pathfinder.
+// Dumps the real, authoritative project-dependency graph using
+// org.gradle.api.artifacts.ProjectDependency.getPath(), which returns the
+// unambiguous Gradle colon-path for a project dependency's target.
+gradle.projectsEvaluated {
+    def out = new File('__OUTPUT_FILE__')
+    def graph = [:]
+    rootProject.allprojects.each { p ->
+        def deps = [] as Set
+        p.configurations.each { cfg ->
+            cfg.dependencies.withType(org.gradle.api.artifacts.ProjectDependency).each { pd ->
+                deps << pd.path
+            }
+        }
+        graph[p.path] = [dir: p.projectDir.path, deps: deps.toList()]
+    }
+    out.text = groovy.json.JsonOutput.toJson(graph)
+}
